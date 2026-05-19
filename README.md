@@ -1,6 +1,6 @@
 # ChessPlatform
 
-Шахматная веб-платформа — игра против AI, Hot-Seat и онлайн-мультиплеер с персональным AI-тренером на базе Claude.
+Шахматная веб-платформа — игра против AI, Hot-Seat и онлайн-мультиплеер 
 
 ## Возможности
 
@@ -13,7 +13,7 @@
 - **Лидерборд** — топ-100 с фильтром по городу
 - **Авторизация** — Google, Email/пароль, анонимная игра
 - **Eval bar** — оценка позиции в реальном времени через Stockfish
-- **AI-тренер** — разбор партии через Claude (Anthropic SDK)
+
 
 ## Стек
 
@@ -23,7 +23,6 @@
 | Стили | Tailwind CSS v4 |
 | Шахматная логика | chess.js + react-chessboard |
 | AI-движок | Stockfish 18 (npm пакет, WASM) |
-| AI-тренер | Anthropic SDK (`@anthropic-ai/sdk`) |
 | Backend / БД | Firebase (Firestore, Auth, Realtime Database) |
 | Мультиплеер | Firebase Realtime Database |
 | Состояние | Zustand |
@@ -139,13 +138,9 @@ chess-platform/
 | 1 — Игровое ядро | ✅ | Доска, chess.js, Stockfish, таймер, eval bar |
 | 2 — Firebase | ✅ | Auth, Firestore, сохранение партий |
 | 3 — Мультиплеер | 🔜 | Realtime Database, комнаты, синхронизация |
-| 4 — AI-тренер | 🔜 | Cloud Function, разбор партии через Claude |
-| 5 — Профиль и рейтинг | 🔜 | Elo, страница профиля, лидерборд |
-| 6 — Полировка | 🔜 | Мобайл, темы досок, streak, достижения |
+| 4 — Профиль и рейтинг | 🔜 | Elo, страница профиля, лидерборд |
+| 5 — Полировка | 🔜 | Мобайл, темы досок, streak, достижения |
 
 ## Безопасность
-
-- `ANTHROPIC_API_KEY` должен храниться **только** в Firebase Secret Manager — никогда в `VITE_*` переменных (иначе ключ попадёт в бандл)
-- В разработке допустимо использовать `VITE_ANTHROPIC_API_KEY`, но в продакшне вызовы к Claude должны проксироваться через Cloud Function
 - Firestore Rules требуют авторизации для записи
 - Realtime Database Rules ограничивают доступ к комнатам только авторизованными пользователями
